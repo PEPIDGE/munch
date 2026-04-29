@@ -20,6 +20,7 @@ export default function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBanner, setShowBanner] = useState(true);
   const pathname = usePathname();
+  const isLightBg = pathname === "/contact" || pathname === "/menu";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,7 +44,7 @@ export default function Navbar() {
       {/* ── Fixed header ───────────────────────────────────────────── */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
+          scrolled || isLightBg
             ? "bg-white/96 backdrop-blur-xl shadow-[0_4px_30px_rgba(44,24,16,0.09)] border-b border-[#e8ddd0]"
             : "bg-transparent"
         }`}
@@ -100,13 +101,13 @@ export default function Navbar() {
               </motion.div>
               <div className="leading-none">
                 <span
-                  className={`block text-[14px] font-black tracking-tight transition-colors duration-500 ${scrolled ? "text-[#2c1810]" : "text-[#f5f0e8]"}`}
+                  className={`block text-[14px] font-black tracking-tight transition-colors duration-500 ${scrolled || isLightBg ? "text-[#2c1810]" : "text-[#f5f0e8]"}`}
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   Brunch, Lunch &amp; Munch
                 </span>
                 <span
-                  className={`block text-[9px] font-bold tracking-[0.22em] uppercase mt-0.5 transition-colors duration-500 ${scrolled ? "text-[#8b5e3c]" : "text-[#c9a96e]"}`}
+                  className={`block text-[9px] font-bold tracking-[0.22em] uppercase mt-0.5 transition-colors duration-500 ${scrolled || isLightBg ? "text-[#8b5e3c]" : "text-[#c9a96e]"}`}
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   Perth, Scotland
@@ -122,15 +123,15 @@ export default function Navbar() {
                     href={link.href}
                     className={`relative px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-colors duration-500 ${
                       pathname === link.href
-                        ? scrolled ? "text-[#8b5e3c]" : "text-[#f5f0e8]"
-                        : scrolled ? "text-[#3d2518] hover:text-[#8b5e3c]" : "text-[#f5f0e8]/80 hover:text-[#f5f0e8]"
+                        ? scrolled || isLightBg ? "text-[#8b5e3c]" : "text-[#f5f0e8]"
+                        : scrolled || isLightBg ? "text-[#3d2518] hover:text-[#8b5e3c]" : "text-[#f5f0e8]/80 hover:text-[#f5f0e8]"
                     }`}
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {pathname === link.href && (
                       <motion.span
                         layoutId="nav-pill"
-                        className={`absolute inset-0 rounded-full -z-10 transition-colors duration-500 ${scrolled ? "bg-[#f0e5d8]" : "bg-white/18"}`}
+                        className={`absolute inset-0 rounded-full -z-10 transition-colors duration-500 ${scrolled || isLightBg ? "bg-[#f0e5d8]" : "bg-white/18"}`}
                         transition={{ type: "spring", stiffness: 400, damping: 32 }}
                       />
                     )}
@@ -144,7 +145,7 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-3">
               <Link
                 href="/contact"
-                className={`text-[13px] font-semibold transition-colors duration-500 px-2 py-2 ${scrolled ? "text-[#7a6458] hover:text-[#2c1810]" : "text-[#f5f0e8]/75 hover:text-[#f5f0e8]"}`}
+                className={`text-[13px] font-semibold transition-colors duration-500 px-2 py-2 ${scrolled || isLightBg ? "text-[#7a6458] hover:text-[#2c1810]" : "text-[#f5f0e8]/75 hover:text-[#f5f0e8]"}`}
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Find Us
@@ -162,7 +163,7 @@ export default function Navbar() {
             {/* Mobile hamburger */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`md:hidden w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 relative z-[60] ${scrolled ? "text-[#2c1810] hover:bg-[#f0e8dc]" : "text-[#f5f0e8] hover:bg-white/15"}`}
+              className={`md:hidden w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 relative z-[60] ${scrolled || isLightBg ? "text-[#2c1810] hover:bg-[#f0e8dc]" : "text-[#f5f0e8] hover:bg-white/15"}`}
               aria-label="Toggle menu"
             >
               <AnimatePresence mode="wait">
